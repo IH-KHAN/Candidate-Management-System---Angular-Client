@@ -1,0 +1,88 @@
+<div class="card shadow-sm w-50 mx-auto">
+  <div class="card-header">
+    <h4 class="mb-0">{{ editId > 0 ? "Edit" : "Add" }} Candidate</h4>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="frm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label>Name</label>
+        <input type="text" formControlName="name" class="form-control" />
+      </div>
+
+      <div class="mb-3">
+        <label>Date of Birth</label>
+        <input type="date" formControlName="birthDate" class="form-control" />
+      </div>
+
+      <div class="mb-3 form-check">
+        <input
+          type="checkbox"
+          formControlName="fresher"
+          class="form-check-input"
+          id="fresherCheck"
+        />
+        <label class="form-check-label" for="fresherCheck">Is Fresher?</label>
+      </div>
+
+      <div class="mb-3">
+        <label>Expected Salary</label>
+        <input
+          type="number"
+          formControlName="expectedSalary"
+          class="form-control"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Picture</label>
+        <input
+          type="file"
+          (change)="onFileChange($event)"
+          class="form-control mb-2"
+        />
+
+        <div
+          *ngIf="imagePreview"
+          class="mt-2 text-center border rounded p-2 bg-light"
+        >
+          <img
+            [src]="imagePreview"
+            alt="Candidate Preview"
+            class="img-fluid rounded shadow-sm"
+            style="max-height: 150px; object-fit: cover"
+          />
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Skills</label>
+
+        <select class="form-select mb-2" (change)="addSkill($event)">
+          <option value="" selected disabled>Select a skill to add...</option>
+          <option *ngFor="let s of skillsList" [value]="s.skillId">
+            {{ s.skillName }}
+          </option>
+        </select>
+
+        <div class="d-flex flex-wrap gap-2">
+          <span
+            *ngFor="let sel of selectedSkills"
+            class="badge bg-primary d-flex align-items-center p-2 fs-6 shadow-sm"
+          >
+            {{ sel.skillName }}
+            <button
+              type="button"
+              class="btn-close btn-close-white ms-2"
+              style="font-size: 0.6rem"
+              aria-label="Remove"
+              (click)="removeSkill(sel.skillId)"
+            ></button>
+          </span>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Save Data</button>
+      <button type="button" routerLink="/" class="btn btn-secondary w-100 mt-2">
+        Cancel
+      </button>
+    </form>
+  </div>
+</div>
